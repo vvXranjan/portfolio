@@ -463,32 +463,6 @@ if ("IntersectionObserver" in window) {
 }
 
 // ============================================================
-// PROJECT FILTER
-// ============================================================
-const filterBtns = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
-const filterEmpty = document.querySelector(".filter-empty");
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const filter = btn.dataset.filter;
-
-    filterBtns.forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-      b.setAttribute("aria-selected", b === btn);
-    });
-
-    let visibleCount = 0;
-    projectCards.forEach((card) => {
-      const matches = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("is-hidden", !matches);
-      if (matches) visibleCount++;
-    });
-    filterEmpty.hidden = visibleCount > 0;
-  });
-});
-
-// ============================================================
 // THEME TOGGLE (light/dark)
 // ============================================================
 const themeToggle = document.getElementById("themeToggle");

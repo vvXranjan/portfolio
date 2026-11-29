@@ -4020,3 +4020,17 @@ footer {
     letter-spacing: 0.2em;
   }
 }
+
+/* Publications item under the project cards */
+.publications {
+  margin-top: 32px;
+}
+.publications .eyebrow {
+  margin-bottom: 16px;
+}
+.publications .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
