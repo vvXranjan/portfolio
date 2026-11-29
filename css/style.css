@@ -580,6 +580,7 @@ header {
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--bg-elevated) 55%, transparent);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transition:
     background 0.4s ease,
     border-color 0.4s ease,
@@ -820,6 +821,7 @@ header.is-scrolled .navbar {
   inset: 0;
   background: color-mix(in srgb, var(--bg) 97%, transparent);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -3902,4 +3904,119 @@ footer {
 }
 [data-theme="light"] .navbar-nav .nav-link.is-active::after {
   background: rgba(13, 122, 168, 0.7);
+}
+
+/* ============================================================
+   CROSS-BROWSER / RESPONSIVE FIXES
+   ============================================================ */
+
+/* Side panels only where they fit beside the 1180px content column */
+@media (max-width: 1599px) {
+  .hack-panels {
+    display: none;
+  }
+}
+
+/* Bottom cockpit shading: keep it from greying out content */
+.cockpit-dash {
+  height: 120px;
+  background: linear-gradient(to top, rgba(3, 6, 11, 0.55), rgba(3, 6, 11, 0) 60%);
+}
+[data-theme="light"] .cockpit-dash {
+  background: linear-gradient(to top, rgba(233, 239, 246, 0.55), rgba(240, 245, 250, 0) 60%);
+}
+@media (max-width: 860px) {
+  .cockpit-dash,
+  .cf-horizon {
+    display: none;
+  }
+}
+
+/* Don't clip descenders in the gradient headline words */
+.hero-cluster .ed-italic {
+  padding: 0 0.04em 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* Never force a project card wider than the screen */
+.project-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* 3D tilt: the scroll-reveal transform was overriding it */
+@media (hover: hover) and (pointer: fine) {
+  html.js .reveal.tilt-card.is-visible {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  }
+  html.js .reveal.tilt-card.is-tilting {
+    transition: none;
+  }
+}
+
+/* Mobile menu: keep the close button on top, allow scrolling in landscape,
+   and keep hidden links out of the tab order */
+.navbar {
+  z-index: 490;
+}
+.mobile-menu {
+  visibility: hidden;
+  overflow-y: auto;
+  justify-content: safe center;
+  padding: 90px 0 32px;
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+.mobile-menu.show {
+  visibility: visible;
+}
+@media (min-width: 851px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Centred hero layout: centre the rule under the name too */
+@media (max-width: 900px) {
+  .hero-name {
+    background-position: 50% 100%;
+    background-image: linear-gradient(
+      90deg,
+      transparent calc(50% - 32px),
+      var(--border-strong) calc(50% - 32px) calc(50% + 32px),
+      transparent calc(50% + 32px)
+    );
+  }
+}
+
+/* Status pill on phones: no awkward two-line wrapping */
+@media (max-width: 480px) {
+  .eyebrow-pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+    letter-spacing: 0.08em;
+  }
+  .eyebrow-pill > span {
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+  }
+  .eyebrow-divider {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .hero-name {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    padding-right: 0;
+  }
+}
+@media (max-width: 360px) {
+  .hero-name {
+    letter-spacing: 0.2em;
+  }
 }
