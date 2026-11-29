@@ -342,7 +342,7 @@
               <p class="stat-label">Roles held</p>
             </div>
             <div class="stat">
-              <p class="stat-num">2</p>
+              <p class="stat-num">7</p>
               <p class="stat-label">Featured projects</p>
             </div>
             <div class="stat">
@@ -709,7 +709,7 @@
               ><span class="eyebrow-line"></span><span class="eyebrow-label">Selected Work</span></span
             >
             <h2 class="display-lg">Research, <em class="ed-italic">shipped</em><br />as software</h2>
-            <p class="section-lede">Agentic pipelines built end-to-end.</p>
+            <p class="section-lede">Agentic pipelines, vision systems, and security research.</p>
           </div>
 
           <div class="project-grid">
@@ -730,6 +730,31 @@
               </div>
               <a
                 href="https://github.com/vvXranjan/cfr-compliance-mcp"
+                target="_blank"
+                rel="noopener"
+                class="project-link"
+              >
+                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article class="glass-card project-card reveal tilt-card" data-category="agentic">
+              <div class="project-card-top">
+                <span class="project-tag">Multi-Agent Incident Response</span>
+              </div>
+              <h3>Distributed Agentic Incident &amp; Security Response Engine</h3>
+              <p>
+                Kafka-based incident response combining a z-score detector with an LOF-based ML anomaly gate, a
+                two-phase Investigator Agent over sandboxed MCP diagnostics, ChromaDB historical retrieval, and
+                Slack/FastAPI human-approved remediation.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Python</span><span class="chip">Agno</span> <span class="chip">MCP / FastMCP</span
+                ><span class="chip">Pydantic v2</span> <span class="chip">Kafka</span><span class="chip">ChromaDB</span>
+                <span class="chip">FastAPI</span><span class="chip">React</span>
+              </div>
+              <a
+                href="https://github.com/vvXranjan/incident-response-engine"
                 target="_blank"
                 rel="noopener"
                 class="project-link"
@@ -761,6 +786,114 @@
                 rel="noopener"
                 class="project-link"
               >
+                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article class="glass-card project-card reveal tilt-card" data-category="nlp" data-reveal-delay="1">
+              <div class="project-card-top">
+                <span class="project-tag">Churn Prediction &amp; XAI</span>
+              </div>
+              <h3>Evidence-Grounded Telco Churn Prediction System</h3>
+              <p>
+                Evidence-grounded telco churn prediction using leakage-safe XGBoost, SHAP explanations, and a
+                constrained LLM layer. Every LLM claim is deterministically verified against authoritative SHAP evidence
+                (PASS/FLAG). The LLM is never the source of truth.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Python</span><span class="chip">XGBoost</span> <span class="chip">SHAP</span
+                ><span class="chip">FastAPI</span> <span class="chip">OpenAI</span><span class="chip">Gradio</span>
+                <span class="chip">MLflow</span><span class="chip">Docker</span>
+              </div>
+              <a
+                href="https://github.com/vvXranjan/telco-churn-analysis"
+                target="_blank"
+                rel="noopener"
+                class="project-link"
+              >
+                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article class="glass-card project-card reveal tilt-card" data-category="agentic" data-reveal-delay="1">
+              <div class="project-card-top">
+                <span class="project-tag">Issue &rarr; Verified PR Pipeline</span>
+              </div>
+              <h3>Multi-Agent Orchestration System</h3>
+              <p>
+                LangGraph pipeline (Researcher, Planner, Coder, TestWriter, Verifier, PRWriter) that takes a GitHub
+                Issue and attempts to produce a verified Pull Request, with Docker-sandboxed verification and a mandatory human approval
+                gate before any PR is opened.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Python</span><span class="chip">LangGraph</span> <span class="chip">Docker</span
+                ><span class="chip">Pydantic</span> <span class="chip">GitHub API</span
+                ><span class="chip">Slack API</span>
+              </div>
+              <a
+                href="https://github.com/vvXranjan/multi-agent-orchestrator"
+                target="_blank"
+                rel="noopener"
+                class="project-link"
+              >
+                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article class="glass-card project-card reveal tilt-card" data-category="vision" data-reveal-delay="1">
+              <div class="project-card-top">
+                <span class="project-tag">Agentic Vision System</span>
+              </div>
+              <h3>Welding Anomaly Detection</h3>
+              <p>
+                Agentic industrial visual-inspection prototype built around sealed PatchCore anomaly detection. Uses
+                deterministic anomaly routing, selective LLM reasoning, provenance-gated RAG over welding references,
+                and MCP tools to produce grounded inspection reports with explainable heatmaps.
+              </p>
+              <div class="chip-row">
+                <span class="chip">PyTorch</span>
+                <span class="chip">PatchCore</span>
+                <span class="chip">RAG</span>
+                <span class="chip">MCP</span>
+                <span class="chip">ChromaDB</span>
+                <span class="chip">Docker</span>
+              </div>
+
+              <a
+                href="https://github.com/vvXranjan/welding-anomaly-detection-poc"
+                target="_blank"
+                rel="noopener"
+                class="project-link"
+              >
+                View on GitHub
+                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
+            <article
+              class="glass-card project-card reveal tilt-card"
+              data-category="security"
+              data-reveal-delay="1"
+            >
+              <div class="project-card-top">
+                <span class="project-tag">Adaptive Security Evaluation</span>
+              </div>
+              <h3>AMDE — Adaptive MCP Defense Evaluation</h3>
+              <p>
+                Research framework for evaluating MCP/AI-agent security gateways, using bounded adaptive search to
+                search for bypasses and comparing it against static and budget-matched random baselines
+                across real and replayed gateway targets.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">MCP</span>
+                <span class="chip">AI Security</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Quality-Diversity</span>
+                <span class="chip">Adversarial Testing</span>
+              </div>
+
+              <a href="https://github.com/vvXranjan/amde" target="_blank" rel="noopener" class="project-link">
                 View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
               </a>
             </article>
