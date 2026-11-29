@@ -267,31 +267,6 @@ const CONFIG = {
   window.__applyNotationTheme = applyNotationTheme;
 })();
 
-(function () {
-  const preloader = document.getElementById("preloader");
-  const bar = document.getElementById("preloaderBar");
-  const pct = document.getElementById("preloaderPct");
-  if (!preloader) return;
-
-  document.body.style.overflow = "hidden";
-  let progress = 0;
-
-  const timer = setInterval(() => {
-    progress += Math.random() * 18;
-    if (progress >= 100) progress = 100;
-    bar.style.width = progress + "%";
-    pct.textContent = Math.floor(progress) + "%";
-    if (progress >= 100) {
-      clearInterval(timer);
-      setTimeout(() => {
-        preloader.classList.add("hide");
-        document.body.style.overflow = "";
-        setTimeout(() => preloader.remove(), 650);
-      }, 200);
-    }
-  }, 90);
-})();
-
 // ============================================================
 // COCKPIT BOOT-UP (hero) + SYSTEM STATUS
 // Reveals the hero's .boot-step elements in sequence so the page
@@ -325,15 +300,14 @@ const CONFIG = {
     return;
   }
 
-  // First boot step appears immediately (after the preloader starts its
-  // fade, ~950ms), then each subsequent step follows at a steady cadence.
+  // First step lands immediately, then a quick cadence.
   bootSteps.forEach((step, i) => {
     setTimeout(
       () => {
         step.classList.add("is-up");
         setState(i);
       },
-      950 + i * 240,
+      i * 40,
     );
   });
 
@@ -342,7 +316,7 @@ const CONFIG = {
     () => {
       if (sysState) sysState.textContent = "SYSTEM ONLINE";
     },
-    950 + bootSteps.length * 240,
+    bootSteps.length * 40,
   );
 })();
 
@@ -450,17 +424,21 @@ backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "s
 const hamburger = document.getElementById("hamburger");
 const mobileMenu = document.getElementById("mobileMenu");
 
-hamburger.addEventListener("click", () => {
-  const isOpen = mobileMenu.classList.toggle("show");
+function setMenu(isOpen) {
+  mobileMenu.classList.toggle("show", isOpen);
   hamburger.classList.toggle("is-open", isOpen);
-  hamburger.setAttribute("aria-expanded", isOpen);
-});
+  hamburger.setAttribute("aria-expanded", String(isOpen));
+  document.documentElement.style.overflow = isOpen ? "hidden" : "";
+}
+hamburger.addEventListener("click", () => setMenu(!mobileMenu.classList.contains("show")));
 mobileMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mobileMenu.classList.remove("show");
-    hamburger.classList.remove("is-open");
-    hamburger.setAttribute("aria-expanded", "false");
-  });
+  link.addEventListener("click", () => setMenu(false));
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mobileMenu.classList.contains("show")) setMenu(false);
+});
+window.matchMedia("(min-width: 851px)").addEventListener("change", (e) => {
+  if (e.matches) setMenu(false);
 });
 
 // ============================================================
@@ -529,7 +507,9 @@ if (themeToggle) {
     const isLight = rootEl.getAttribute("data-theme") === "light";
     const next = isLight ? "dark" : "light";
     rootEl.setAttribute("data-theme", next);
-    localStorage.setItem("vvr-theme", next);
+    try {
+      localStorage.setItem("vvr-theme", next);
+    } catch (e) {}
     syncThemeIcon();
     if (typeof window.__applyFieldTheme === "function") window.__applyFieldTheme();
     if (typeof window.__applyStreamTheme === "function") window.__applyStreamTheme();
@@ -550,21 +530,15 @@ if (musicToggle && bgMusic) {
 
   musicToggle.addEventListener("click", () => {
     if (bgMusic.paused) {
-      bgMusic
-        .play()
-        .then(() => {
-          if (musicToggleIcon) musicToggleIcon.setAttribute("icon", "lucide:volume-2");
-        })
-        .catch(() => {
-          // No audio file at CONFIG.musicSrc yet, or the browser blocked it —
-          // keep the icon showing "muted" either way.
-          if (musicToggleIcon) musicToggleIcon.setAttribute("icon", "lucide:volume-x");
-        });
+      // A missing file or a blocked play() leaves the icon showing "muted".
+      bgMusic.play().catch(() => {});
     } else {
       bgMusic.pause();
-      if (musicToggleIcon) musicToggleIcon.setAttribute("icon", "lucide:volume-x");
     }
   });
+  const setMusicIcon = (name) => musicToggleIcon && musicToggleIcon.setAttribute("icon", name);
+  bgMusic.addEventListener("playing", () => setMusicIcon("lucide:volume-2"));
+  bgMusic.addEventListener("pause", () => setMusicIcon("lucide:volume-x"));
 }
 
 // ============================================================
@@ -595,10 +569,17 @@ if (cursorTrail && window.matchMedia("(hover: hover) and (pointer: fine)").match
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
 
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
+  let trailRaf = null;
+
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!trailRaf) trailRaf = requestAnimationFrame(animateTrail);
+    },
+    { passive: true },
+  );
 
   function animateTrail() {
     positions[0].x += (mouseX - positions[0].x) * 0.55;
@@ -613,7 +594,9 @@ if (cursorTrail && window.matchMedia("(hover: hover) and (pointer: fine)").match
       dot.style.transform = `translate(${positions[i].x}px, ${positions[i].y}px) translate(-50%, -50%)`;
     });
 
-    requestAnimationFrame(animateTrail);
+    // Idle once the whole trail has caught up with the cursor.
+    const moving = positions.some((p) => Math.abs(mouseX - p.x) > 0.5 || Math.abs(mouseY - p.y) > 0.5);
+    trailRaf = moving ? requestAnimationFrame(animateTrail) : null;
   }
   animateTrail();
 }

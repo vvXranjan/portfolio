@@ -9,18 +9,20 @@
       content="AI Engineer building agentic AI pipelines, RAG systems, and anomaly detection — turning research into production software."
     />
     <!-- Favicon (browser tab icon) — files live in assets/, swap them for your own art anytime -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.png" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts load without blocking the first paint -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="css/style.css" />
     <script>
       // Apply saved theme before first paint to avoid a flash of the wrong theme
       (function () {
-        var theme = localStorage.getItem("vvr-theme") || "dark";
+        var theme = "dark";
+        try {
+          theme = localStorage.getItem("vvr-theme") || theme;
+        } catch (e) {} // storage can be blocked by privacy settings
         document.documentElement.setAttribute("data-theme", theme);
       })();
       // Always start each load/navigation at the top of the page, and let our
@@ -34,18 +36,6 @@
   <body>
     <!-- Colorful trailing cursor (desktop only) -->
     <div id="cursorTrail" class="cursor-trail" aria-hidden="true"></div>
-
-    <!-- Preloader -->
-    <div id="preloader">
-      <div class="preloader-inner">
-        <div class="preloader-mark">VVR.<span class="dot">.</span></div>
-        <p class="preloader-role">AI Engineer</p>
-      </div>
-      <div class="preloader-bar-wrap">
-        <div class="preloader-bar-labels"><span>Loading</span><span id="preloaderPct">0%</span></div>
-        <div class="preloader-bar-track"><div id="preloaderBar" class="preloader-bar-fill"></div></div>
-      </div>
-    </div>
 
     <!-- Ambient background: deep-space depth layers.
      Each .bg-layer gets its depth via data-depth and a JS-driven --px/--py
@@ -246,12 +236,21 @@
           <div class="hero-portrait reveal" data-reveal-delay="1">
             <div class="portrait-glow" aria-hidden="true"></div>
             <div class="portrait-frame">
-              <img
-                src="assets/portrait.JPG"
-                alt="Vaibhav Vikas Ranjan"
-                class="portrait-photo"
-                onerror="this.remove()"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/portrait-340.webp 340w, assets/portrait-680.webp 680w"
+                  sizes="340px"
+                />
+                <img
+                  src="assets/portrait-680.jpg"
+                  srcset="assets/portrait-340.jpg 340w, assets/portrait-680.jpg 680w"
+                  sizes="340px"
+                  alt="Vaibhav Vikas Ranjan"
+                  class="portrait-photo"
+                  onerror="this.remove()"
+                />
+              </picture>
               <div class="portrait-initials">VVR</div>
 
               <!-- Thermal-scan hover effect: pure CSS false-color duotone (mix-blend-mode
