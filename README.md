@@ -8,6 +8,6 @@ A modern, responsive developer portfolio showcasing my experience, projects, tec
 ## 📬 Connect With Me
 
 - 🌐 Portfolio: https://portfolio-me-d3a0.vercel.app/
-- 💼 LinkedIn: https://linkedin.com/in/vaibhav-vikas-ranjan
+- 💼 LinkedIn: https://linkedin.com/in/vaibhavvranjan
 - 💻 GitHub: https://github.com/vvXranjan
 - 📧 Email: vaivikran@gmail.com
