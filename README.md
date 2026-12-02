@@ -1,13 +1,7 @@
-Personal Portfolio
+# Vaibhav Vikas Ranjan | Portfolio
 
-A modern, responsive developer portfolio showcasing my experience, projects, technical skills, and achievements in **Artificial Intelligence, Machine Learning, and Full-Stack Development**.
+Personal portfolio: AI Engineer building agentic AI pipelines, RAG systems, and production ML tools.
 
-🔗 **Live Demo:** https://portfolio-me-d3a0.vercel.app/
+Live: https://vvxranjan.github.io/portfolio/
 
-
-## 📬 Connect With Me
-
-- 🌐 Portfolio: https://portfolio-me-d3a0.vercel.app/
-- 💼 LinkedIn: https://linkedin.com/in/vaibhavvranjan
-- 💻 GitHub: https://github.com/vvXranjan
-- 📧 Email: vaivikran@gmail.com
+Static site (HTML, CSS, JS). No build step.

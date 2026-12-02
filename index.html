@@ -1,1041 +1,335 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vaibhav Vikas Ranjan | AI Engineer</title>
-    <meta
-      name="description"
-      content="AI Engineer building agentic AI pipelines, RAG systems, and anomaly detection — turning research into production software."
-    />
-    <!-- Favicon (browser tab icon) — files live in assets/, swap them for your own art anytime -->
-    <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking the first paint -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media = 'all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="css/style.css" />
-    <script>
-      // Apply saved theme before first paint to avoid a flash of the wrong theme
-      (function () {
-        var theme = "dark";
-        try {
-          theme = localStorage.getItem("vvr-theme") || theme;
-        } catch (e) {} // storage can be blocked by privacy settings
-        document.documentElement.setAttribute("data-theme", theme);
-      })();
-      // Always start each load/navigation at the top of the page, and let our
-      // own reveal/preloader animations own the initial scroll position instead
-      // of the browser restoring a previous scroll offset.
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-      window.scrollTo(0, 0);
-    </script>
-    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js" defer></script>
-  </head>
-  <body>
-    <!-- Colorful trailing cursor (desktop only) -->
-    <div id="cursorTrail" class="cursor-trail" aria-hidden="true"></div>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaibhav Vikas Ranjan | AI Engineer</title>
+<meta name="description" content="AI Engineer building agentic AI pipelines, RAG systems, and anomaly detection. Turning research into production software." />
+<link rel="icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
+<script>
+  (function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.classList.add("js");})();
+</script>
+<link rel="stylesheet" href="css/portfolio.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div id="dot" aria-hidden="true"></div>
 
-    <!-- Ambient background: deep-space depth layers.
-     Each .bg-layer gets its depth via data-depth and a JS-driven --px/--py
-     parallax offset (script.js). Static layers carry no data-depth. -->
-    <div class="bg-fx" aria-hidden="true">
-      <div class="bg-layer bg-space"></div>
-      <div class="bg-layer bg-stars" data-depth="0.3"></div>
-      <div class="bg-layer bg-mid" data-depth="0.65"></div>
-      <div class="bg-layer bg-hud" data-depth="1">
-        <div class="bg-grid"></div>
-        <div class="bg-datums"></div>
-        <div class="bg-radar"></div>
-        <span class="bg-target bg-target--tl"></span>
-        <span class="bg-target bg-target--br"></span>
-        <div class="aurora aurora-a"></div>
-        <div class="aurora aurora-b"></div>
-        <div class="bg-sweep"></div>
+<header class="site-head" id="head">
+  <a href="#top" class="brand">Vaibhav Vikas Ranjan<small>AI Engineer</small></a>
+  <nav aria-label="Primary">
+    <ul id="nav">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="head-actions">
+    <button id="theme" class="icon-btn" aria-label="Toggle light and dark theme"><span class="theme-ico"></span></button>
+    <a href="#contact" class="pill pill-solid magnetic">Get in touch</a>
+    <button id="burger" class="icon-btn burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="hill h1" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 220C180 120 340 130 520 190S900 280 1100 190 1360 110 1440 150V400H0Z"/></svg>
+      <svg class="hill h2" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 250C220 170 380 200 560 240S920 300 1120 230 1380 190 1440 210V400H0Z"/></svg>
+      <svg class="hill h3" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 300C200 250 420 270 640 300S1040 340 1220 290 1400 270 1440 280V400H0Z"/></svg>
+      <svg class="hill h4" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 350C260 320 500 340 760 350S1160 370 1440 335V400H0Z"/></svg>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="kicker rise" style="--d:.05s"><span class="live"></span> Open to AI Engineering roles</p>
+      <h1 class="display" aria-label="AI Engineer building agentic systems">
+        <span class="line"><span class="w" style="--d:.1s">AI</span> <span class="w" style="--d:.18s">Engineer</span></span>
+        <span class="line"><span class="w it" style="--d:.28s">building</span> <span class="w it" style="--d:.36s">agentic</span></span>
+        <span class="line"><span class="w it" style="--d:.44s">systems</span> <span class="w" style="--d:.52s">that</span> <span class="w" style="--d:.6s">ship.</span></span>
+      </h1>
+      <p class="lede rise" style="--d:.7s">I&rsquo;m Vaibhav. I build agentic AI pipelines, LLM evaluation frameworks, and production ML tools that hold up under real-world messiness, not just clean benchmarks.</p>
+      <div class="cta rise" style="--d:.85s">
+        <a href="#work" class="pill pill-solid magnetic">View my work</a>
+        <a href="assets/Vaibhav_Vikas_Ranjan_Resume.pdf" target="_blank" rel="noopener" class="pill pill-ghost magnetic">Resume &darr;</a>
       </div>
-      <div class="bg-vignette"></div>
-      <!-- Sparse drifting AI/ML notation (filled procedurally by script.js) -->
-      <div class="bg-layer bg-notation" data-depth="0.5" aria-hidden="true"></div>
     </div>
+    <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span></span></a>
+  </section>
 
-    <!-- Decorative cyber data-streams: sparse, very-low-opacity hexadecimal /
-     node telemetry tokens that drift slowly around the peripheral edges.
-     Purely atmospheric (no real data). Filled procedurally by script.js. -->
-    <div class="cyber-streams" aria-hidden="true"></div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Agentic AI</span><span>RAG</span><span>LLM Evaluation</span><span>MCP</span><span>Computer Vision</span><span>Anomaly Detection</span><span>AI Security</span>
+      <span>Agentic AI</span><span>RAG</span><span>LLM Evaluation</span><span>MCP</span><span>Computer Vision</span><span>Anomaly Detection</span><span>AI Security</span>
+    </div>
+  </div>
 
-    <!-- Cockpit composition: fixed framing around the whole viewport so the
-     portfolio reads as the instrument panel of a cockpit. Purely
-     decorative (pointer-events: none). -->
-    <div class="cockpit-frame" aria-hidden="true">
-      <div class="cf-overhead"></div>
-      <div class="cf-persp cf-persp--left"></div>
-      <div class="cf-persp cf-persp--right"></div>
-      <div class="cf-horizon"></div>
-    </div>
-    <div class="cockpit-dash" aria-hidden="true">
-      <div class="dash-lines"></div>
-      <span class="dash-module dash-module--tl">
-        <span class="dash-led" style="--led: #4ade80"></span>
-        <span class="dash-readout">nav&middot;lock</span>
-      </span>
-      <span class="dash-module dash-module--tr">
-        <span class="dash-led"></span>
-        <span class="dash-readout">auto&middot;pilot</span>
-      </span>
-      <span class="dash-wire dash-wire--a"></span>
-      <span class="dash-wire dash-wire--b"></span>
-      <div class="dash-scale"></div>
-    </div>
-    <div class="hack-panels" aria-hidden="true">
-      <div class="hpanel hpanel--left">
-        <div class="hpanel-box">
-          <div class="hpanel-head">
-            <span class="hpanel-prompt">&gt;_</span>System.Status<span class="hpanel-cursor"></span>
-          </div>
-          <div class="hpanel-row"><span>AI_CORE</span><b class="ok">ONLINE</b></div>
-          <div class="hpanel-row"><span>PIPELINE</span><b class="ok">ACTIVE</b></div>
-          <div class="hpanel-row"><span>MODE</span><b>ANALYSIS</b></div>
-          <div class="hpanel-row"><span>SIGNAL</span><b class="ok">STABLE</b></div>
-          <div class="hpanel-sweep"></div>
-        </div>
-        <div class="hpanel-box">
-          <div class="hpanel-head">
-            <span class="hpanel-prompt">&gt;_</span>Data.Stream<span class="hpanel-cursor"></span>
-          </div>
-          <div class="hpanel-row"><span>0x7A21</span><b>PACKET</b></div>
-          <div class="hpanel-row"><span>0x91F3</span><b>PACKET</b></div>
-          <div class="hpanel-row"><span>0xB2C7</span><b>PACKET</b></div>
-          <div class="hpanel-row"><span>0x3F9C</span><b>PACKET</b></div>
-        </div>
-      </div>
-      <div class="hpanel hpanel--right">
-        <div class="hpanel-box">
-          <div class="hpanel-head">
-            <span class="hpanel-prompt">&gt;_</span>Model.Status<span class="hpanel-cursor"></span>
-          </div>
-          <div class="hpanel-row"><span>MODEL</span><b class="ok">READY</b></div>
-          <div class="hpanel-row"><span>VECTOR</span><b class="ok">ACTIVE</b></div>
-          <div class="hpanel-row"><span>PIPELINE</span><b class="ok">ONLINE</b></div>
-        </div>
-        <div class="hpanel-box hpanel-box--feed">
-          <div class="hpanel-head">
-            <span class="hpanel-prompt">&gt;_</span>Terminal.Feed<span class="hpanel-cursor"></span>
-          </div>
-          <div class="hpanel-log">09:21:01 <span>INIT</span> core_engine</div>
-          <div class="hpanel-log">09:21:02 <span>LOAD</span> modules</div>
-          <div class="hpanel-log">09:21:03 <span>CHECK</span> deps</div>
-          <div class="hpanel-log">09:21:04 <span>SYNC</span> vector_store</div>
-          <div class="hpanel-log">09:21:05 <span>READY</span> system_online</div>
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <figure class="portrait reveal">
+        <div class="portrait-frame"><img src="assets/portrait.JPG" alt="Vaibhav Vikas Ranjan" onerror="this.parentNode.classList.add('noimg')" /><span class="initials">VVR</span></div>
+        <figcaption>hi, that&rsquo;s me!</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow reveal">About me</p>
+        <h2 class="h2 reveal">Turning research into <em>software that ships</em></h2>
+        <p class="reveal">B.Tech graduate in Data Science &amp; AI from IIIT Naya Raipur (2026). Most recently an AI Engineer at <strong>Zonov.ai</strong>, and before that at <strong>Accure Inc</strong>. I move between agentic reasoning research and the production systems that put it to work, and I have a peer-reviewed IEEE publication.</p>
+        <p class="reveal">The work I like most is owning something end to end: working out what to build, designing it, shipping it, and catching reliability and security problems before they reach anyone.</p>
+        <div class="stats reveal">
+          <div><b data-count="4">0</b><span>Roles held</span></div>
+          <div><b data-count="8">0</b><span>Projects shipped</span></div>
+          <div><b data-count="2300" data-plus>0</b><span>Tests written (Zonov.ai)</span></div>
+          <div><b>2026</b><span>Graduated</span></div>
         </div>
       </div>
     </div>
+    <div class="wrap focus">
+      <article class="card reveal"><h3>Agentic reasoning</h3><p>Agentic AI workflows and prompt-engineering pipelines evaluated through a seven-dimension reliability framework.</p></article>
+      <article class="card reveal" style="--rd:.1s"><h3>Adversarial robustness</h3><p>Stress-testing agentic systems against synthetic adversarial datasets to catch failure modes before production does.</p></article>
+      <article class="card reveal" style="--rd:.2s"><h3>Anomaly detection</h3><p>Unsupervised systems trained on unlabeled data, built to catch defect types the training set never saw.</p></article>
+    </div>
+  </section>
 
-    <div id="scrollProgress" aria-hidden="true"></div>
+  <section class="section" id="work">
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="h2 reveal">Research, <em>shipped</em> as software</h2>
+      <p class="sub reveal">Agentic pipelines, vision systems, and NLP tools built end to end. Open one for what it does and what it&rsquo;s built with.</p>
+      <div class="work-list">
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w0">
+            <span class="work-num">01</span>
+            <span class="work-title">TokenLens: LLM Agent Cost &amp; Waste Auditor</span>
+            <span class="work-tag">Agent Observability</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w0"><div>
+            <p>OpenAI-compatible proxy and dashboard that logs every agent call, breaks prompt tokens into tool schemas, history and tool output to show waste, stops looping agents before the call reaches the provider, and enforces budgets with human approval above a spend limit. Measured, not assumed: a semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold (at 0.95 with bge-small, 44% of cached answers would be wrong), so caching is opt-in only. Deployed live on Vercel and verified with real Groq calls; 19 end-to-end tests on the production build plus a stream stress test (~900 random chunk splits).</p>
+            <div class="chips"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL (Neon)</span><span>pgvector</span><span>Vercel</span><span>Python</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/tokenlens" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w1">
+            <span class="work-num">02</span>
+            <span class="work-title">CFR Compliance Checker</span>
+            <span class="work-tag">Agentic Contract Auditor</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w1"><div>
+            <p>MCP server over the eCFR plus an agentic pipeline (retrieval, deterministic rules, LLM reasoning, verification, human review) where only retrieval attaches evidence provenance, blocking invented citations. Human-in-the-loop review with optimistic concurrency and an immutable audit trail, on a PostgreSQL backend with versioned migrations, validated by 268 offline tests.</p>
+            <div class="chips"><span>Python</span><span>FastMCP</span><span>Agno</span><span>Ollama</span><span>Pydantic</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/cfr-compliance-mcp" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w2">
+            <span class="work-num">03</span>
+            <span class="work-title">Incident & Security Response Engine</span>
+            <span class="work-tag">Multi-Agent Incident Response</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w2"><div>
+            <p>Kafka-based incident response combining a z-score detector with an LOF-based ML anomaly gate, a two-phase Investigator Agent over sandboxed MCP diagnostics, ChromaDB historical retrieval, and Slack/FastAPI human-approved remediation.</p>
+            <div class="chips"><span>Python</span><span>Agno</span><span>MCP</span><span>Kafka</span><span>ChromaDB</span><span>FastAPI</span><span>React</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/incident-response-engine" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w3">
+            <span class="work-num">04</span>
+            <span class="work-title">Smart ATS Resume Matcher</span>
+            <span class="work-tag">GenAI Career Copilot</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w3"><div>
+            <p>Deterministic hybrid ATS (semantic + keyword + skill-graph) as the source of truth, with a 9-node LangGraph copilot and 11-tool MCP server that only suggest skills grounded in the resume. Validated on a 30-pair hand-labeled suite (Spearman 0.839 vs. human rank, Recommendation Recall@3 0.913), with 240 tests, JWT auth, rate limiting, Prometheus metrics, and Kafka-based async ingestion.</p>
+            <div class="chips"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>MCP</span><span>PostgreSQL</span><span>ChromaDB</span><span>Kafka</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/smart-ats-resume-matcher" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w4">
+            <span class="work-num">05</span>
+            <span class="work-title">Evidence-Grounded Churn Prediction</span>
+            <span class="work-tag">Churn Prediction & XAI</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w4"><div>
+            <p>Telco churn prediction using leakage-safe XGBoost, SHAP explanations, and a constrained LLM layer. Every LLM claim is deterministically verified against authoritative SHAP evidence (PASS/FLAG). The LLM is never the source of truth.</p>
+            <div class="chips"><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>OpenAI</span><span>MLflow</span><span>Docker</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/telco-churn-analysis" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w5">
+            <span class="work-num">06</span>
+            <span class="work-title">Issue to Verified PR Pipeline</span>
+            <span class="work-tag">Multi-Agent Orchestration</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w5"><div>
+            <p>LangGraph pipeline (Researcher, Planner, Coder, TestWriter, Verifier, PRWriter) that turns a GitHub Issue into a verified Pull Request, with Docker-sandboxed verification and a mandatory human approval gate before any PR is opened.</p>
+            <div class="chips"><span>LangGraph</span><span>Docker</span><span>Pydantic</span><span>GitHub API</span><span>Slack API</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/multi-agent-orchestrator" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w6">
+            <span class="work-num">07</span>
+            <span class="work-title">Welding Anomaly Detection</span>
+            <span class="work-tag">Agentic Vision System</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w6"><div>
+            <p>Agentic industrial visual-inspection system built around sealed PatchCore anomaly detection. Uses deterministic anomaly routing, selective LLM reasoning, provenance-gated RAG over welding references, and MCP tools to produce grounded inspection reports with explainable heatmaps.</p>
+            <div class="chips"><span>PyTorch</span><span>PatchCore</span><span>RAG</span><span>MCP</span><span>ChromaDB</span><span>Docker</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/welding-anomaly-detection-poc" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+        <article class="work-item reveal">
+          <button class="work-head" aria-expanded="false" aria-controls="w7">
+            <span class="work-num">08</span>
+            <span class="work-title">AMDE: Adaptive MCP Defense Evaluation</span>
+            <span class="work-tag">Adaptive Security Evaluation</span>
+            <span class="work-year">2026</span>
+            <span class="work-plus" aria-hidden="true"></span>
+          </button>
+          <div class="work-body" id="w7"><div>
+            <p>Research framework for evaluating MCP/AI-agent security gateways, using bounded adaptive search to discover semantic bypasses and comparing them against static and budget-matched random baselines across real and replayed gateway targets.</p>
+            <div class="chips"><span>Python</span><span>MCP</span><span>AI Security</span><span>Quality-Diversity</span><span>Adversarial Testing</span></div>
+            <a class="link-arrow" href="https://github.com/vvXranjan/amde" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <header id="siteHeader">
-      <nav class="navbar">
-        <a href="#home" class="brand">VVR<span class="dot">.</span></a>
-        <ul class="nav-links">
-          <li>
-            <a href="#about" class="nav-link" data-nav><span class="nav-idx">01</span>About</a>
-          </li>
-          <li>
-            <a href="#skills" class="nav-link" data-nav><span class="nav-idx">02</span>Skills</a>
-          </li>
-          <li>
-            <a href="#experience" class="nav-link" data-nav><span class="nav-idx">03</span>Journey</a>
-          </li>
-          <li>
-            <a href="#projects" class="nav-link" data-nav><span class="nav-idx">04</span>Work</a>
-          </li>
-          <li>
-            <a href="#contact" class="nav-link" data-nav><span class="nav-idx">05</span>Contact</a>
-          </li>
-        </ul>
-        <a href="#contact" class="btn-pill btn-pill--solid nav-cta">Get in Touch</a>
-        <button id="themeToggle" class="nav-icon-btn" aria-label="Toggle light/dark theme">
-          <iconify-icon id="themeToggleIcon" icon="lucide:moon"></iconify-icon>
-        </button>
-        <button id="musicToggle" class="nav-icon-btn" aria-label="Toggle background music">
-          <iconify-icon id="musicToggleIcon" icon="lucide:volume-x"></iconify-icon>
-        </button>
-        <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-      <ul id="mobileMenu" class="mobile-menu">
-        <li>
-          <a href="#about" data-nav><span class="nav-idx">01</span>About</a>
-        </li>
-        <li>
-          <a href="#skills" data-nav><span class="nav-idx">02</span>Skills</a>
-        </li>
-        <li>
-          <a href="#experience" data-nav><span class="nav-idx">03</span>Journey</a>
-        </li>
-        <li>
-          <a href="#projects" data-nav><span class="nav-idx">04</span>Work</a>
-        </li>
-        <li>
-          <a href="#contact" data-nav><span class="nav-idx">05</span>Contact</a>
-        </li>
-      </ul>
-    </header>
-
-    <main>
-      <!-- HERO -->
-      <section id="home" class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <span class="eyebrow-pill boot-step boot-step--1">
-              <span class="sys-status"
-                ><span class="status-dot status-dot--ok"></span><span id="sysState">BOOTING</span></span
-              >
-              <span class="eyebrow-divider"></span>
-              <span class="sys-status-label">Open to AI Engineering roles</span>
-            </span>
-            <h1 class="display-xl boot-step boot-step--2">
-              <span class="hero-name">Vaibhav Vikas Ranjan</span>
-              <span class="hero-cluster" aria-hidden="true">
-                <span class="ed-line">Building <em class="ed-italic">intelligent</em></span>
-                <span class="ed-line">systems for <em class="ed-italic">production.</em></span>
-              </span>
-              <span class="sr-only">Building intelligent systems for production</span>
-            </h1>
-            <p class="hero-role boot-step boot-step--3">I&rsquo;m an <span class="accent-text">AI Engineer</span></p>
-            <p class="hero-desc boot-step boot-step--4">
-              Building <span class="hl">agentic AI pipelines</span>, <span class="hl">LLM evaluation frameworks</span>,
-              and <span class="hl">production ML tools</span> that hold up under real-world messiness &mdash; not just
-              clean benchmarks.
-            </p>
-            <div class="hero-actions boot-step boot-step--5">
-              <a href="#projects" class="btn-pill btn-pill--solid btn-magnetic">
-                <iconify-icon icon="lucide:sparkles"></iconify-icon> View My Work
-              </a>
-              <a href="assets/Vaibhav_Vikas_Ranjan-1.pdf" target="_blank" class="btn-pill btn-pill--glass btn-magnetic">
-                Resume <iconify-icon icon="lucide:arrow-down"></iconify-icon>
-              </a>
-            </div>
-            <p class="sys-readout boot-step" aria-hidden="true">
-              <span class="sys-readout-label">SYS&middot;LOCK</span>
-              <span class="sys-readout-sep">&mdash;</span>
-              <span>AGENTIC&darr; ONLINE &middot; UV INDEX NOMINAL</span>
-            </p>
-            <div class="term hero-term boot-step" aria-hidden="true">
-              <div class="term-title">SYS://AI-ENGINE <span class="term-cursor"></span></div>
-              <div class="term-row"><span class="term-key">STATUS</span><span class="term-val ok">ONLINE</span></div>
-              <div class="term-row">
-                <span class="term-key">CONNECTION</span><span class="term-val ok">SECURE</span>
-              </div>
-              <div class="term-row"><span class="term-key">CORE</span><span class="term-val ok">ACTIVE</span></div>
-              <div class="term-row"><span class="term-key">MODE</span><span class="term-val">ANALYSIS</span></div>
-            </div>
+  <section class="section tint" id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="h2 reveal">From load-tested systems to <em>agentic AI</em></h2>
+      <p class="sub reveal">Four roles, each closer to the model layer than the last.</p>
+      <div class="roles">
+        <article class="role reveal">
+          <div class="role-meta"><span>Sep 2026 – Nov 2026</span></div>
+          <div>
+            <h3>AI Engineer</h3><p class="role-co">Zonov.ai · Jaipur, India</p>
+            <ul><li>Built a multi-tenant examination and AI-tutoring platform on FastAPI, SQLAlchemy 2, and PostgreSQL (54 Alembic migrations, 30k+ lines of Python), backed by 2,300+ tests (incl. 263 Playwright E2E) in GitHub Actions CI.</li><li>Built a provider-agnostic LLM layer (Gemini, OpenAI-compatible/Ollama) with input safety checks and curriculum grounding, and a 39-case golden set to benchmark Gemini, Llama 3.2, and Mistral 7B.</li><li>Built a case and evidence management platform prototype for a public-sector use case on synthetic data (FastAPI, PostgreSQL/PostGIS, pgvector, Redis, React 19): 128 REST endpoints, 46 tables, 151 backend tests.</li><li>Added LLM features with citation checks and human review of every AI output, plus audit logging, TOTP MFA, and role-based access control.</li></ul>
           </div>
-          <div class="hero-portrait reveal" data-reveal-delay="1">
-            <div class="portrait-glow" aria-hidden="true"></div>
-            <div class="portrait-frame">
-              <picture>
-                <source
-                  type="image/webp"
-                  srcset="assets/portrait-340.webp 340w, assets/portrait-680.webp 680w"
-                  sizes="340px"
-                />
-                <img
-                  src="assets/portrait-680.jpg"
-                  srcset="assets/portrait-340.jpg 340w, assets/portrait-680.jpg 680w"
-                  sizes="340px"
-                  alt="Vaibhav Vikas Ranjan"
-                  class="portrait-photo"
-                  onerror="this.remove()"
-                />
-              </picture>
-              <div class="portrait-initials">VVR</div>
-
-              <!-- Thermal-scan hover effect: pure CSS false-color duotone (mix-blend-mode
-               over a desaturated photo) plus scanline/grain/HUD overlays, all hidden
-               until .portrait-frame:hover. See style.css "THERMAL SCAN HOVER" section
-               and script.js "THERMAL SCAN HOVER" section for the live REC/temp readout. -->
-              <div class="thermal-overlay" aria-hidden="true"></div>
-              <div class="thermal-scanlines" aria-hidden="true"></div>
-              <div class="thermal-grain" aria-hidden="true"></div>
-              <div class="thermal-hud" aria-hidden="true">
-                <span class="hud-corner hud-corner--tl"></span>
-                <span class="hud-corner hud-corner--tr"></span>
-                <span class="hud-corner hud-corner--bl"></span>
-                <span class="hud-corner hud-corner--br"></span>
-                <span class="hud-reticle"></span>
-                <span class="hud-label hud-label--top">FLIR &middot; THERMAL SCAN</span>
-                <span class="hud-label hud-label--bottom">
-                  <span id="thermalTemp">36.6&deg;C</span><span id="thermalRec">REC 00:00:00</span>
-                </span>
-              </div>
-            </div>
-            <span class="floating-chip chip-1">RAG</span>
-            <span class="floating-chip chip-2">Agentic AI</span>
-            <span class="floating-chip chip-3">AI Automation</span>
-            <span class="floating-chip chip-4">LLMs</span>
+        </article>
+        <article class="role reveal">
+          <div class="role-meta"><span>Jan 2026 – Jul 2026</span></div>
+          <div>
+            <h3>AI Engineer Intern</h3><p class="role-co">Accure Inc. · Bangalore, India</p>
+            <ul><li>Designed agentic workflows and RAG pipelines for enterprise search on an enterprise GenAI platform (AccureIQx), and evaluated LLM reasoning with a seven-dimension evaluation framework and six-criterion rubric.</li><li>Engineered synthetic cybersecurity incident datasets with realistic log data to stress-test the platform’s agentic reasoning and anomaly detection across five adversarial scenarios.</li></ul>
           </div>
+        </article>
+        <article class="role reveal">
+          <div class="role-meta"><span>May 2025 – Jul 2025</span></div>
+          <div>
+            <h3>Software Developer Intern</h3><p class="role-co">Taskar, India’s 1st Healthcare Mall · Remote</p>
+            <ul><li>Reduced manual reporting workflows by 40% by building microservice-based RESTful API integrations to retrieve and analyze live healthcare and inventory data for business stakeholders.</li><li>Improved analytics dashboard load times by 30%, per page-render benchmarks, by optimizing UI rendering and asynchronous data fetching with React Hooks.</li></ul>
+          </div>
+        </article>
+        <article class="role reveal">
+          <div class="role-meta"><span>May 2024 – Jul 2024</span></div>
+          <div>
+            <h3>Software Engineering Intern</h3><p class="role-co">Research Designs and Standards Organisation (RDSO) · Lucknow, India</p>
+            <ul><li>Built a service-oriented attendance tracking system (HTML, CSS, JavaScript, PHP, MySQL), load-tested to 500+ concurrent users.</li><li>Cut login times by 60% for 1,000+ daily users, based on authentication response benchmarks, by designing an optimized authentication workflow.</li></ul>
+          </div>
+        </article>
+      </div>
+      <div class="edu-grid">
+        <article class="card reveal">
+          <p class="eyebrow">Education</p>
+          <h3>B.Tech, Data Science and Artificial Intelligence</h3>
+          <p>International Institute of Information Technology, Naya Raipur<br />Nov 2022 – Jul 2026 · CGPA 7.47</p>
+        </article>
+        <article class="card reveal" style="--rd:.1s">
+          <p class="eyebrow">Publication</p>
+          <h3>An Enhanced Object-Oriented Programming-Based Web Page Linker</h3>
+          <p>IEEE Xplore, Mar 2024 · IEEE IATMSI 2024, Gwalior. J. Vijaya, A. Kulkarni, V. V. Ranjan, V. Bajaj.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="eyebrow reveal">Toolkit</p>
+      <h2 class="h2 reveal">The stack behind <em>production AI</em></h2>
+      <div class="skill-grid">
+          <div class="skill-group reveal"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>TypeScript</span><span>JavaScript</span><span>C++</span></div></div>
+          <div class="skill-group reveal"><h3>AI &amp; LLM</h3><div class="chips"><span>MCP</span><span>RAG</span><span>LangGraph</span><span>Agno</span><span>LangChain</span><span>LLM Evaluation</span><span>Guardrails</span><span>Prompt Engineering</span><span>Hugging Face</span></div></div>
+          <div class="skill-group reveal"><h3>Backend &amp; Infra</h3><div class="chips"><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>React</span><span>Next.js</span><span>Vercel</span></div></div>
+          <div class="skill-group reveal"><h3>ML &amp; Tools</h3><div class="chips"><span>PyTorch</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Git</span><span>pytest</span><span>Playwright</span></div></div>
         </div>
-        <div class="hero-hud" aria-hidden="true">
-          <span class="hhud-line"></span>
-          <span class="hhud-coord hhud-coord--tl">26.2902&deg;N</span>
-          <span class="hhud-coord hhud-coord--tr">81.8167&deg;E</span>
-          <span class="hhud-coord hhud-coord--bl">ALT 0&deg; &middot; RNG 100%</span>
-          <span class="hhud-coord hhud-coord--br">SPD 0 / TRK 000</span>
-          <span class="hhud-bracket hhud-bracket--tl"></span>
-          <span class="hhud-bracket hhud-bracket--tr"></span>
-          <span class="hhud-bracket hhud-bracket--bl"></span>
-          <span class="hhud-bracket hhud-bracket--br"></span>
-        </div>
-        <div class="hero-horizon" aria-hidden="true"></div>
-        <div class="hero-glass" aria-hidden="true"></div>
-        <div class="hero-datum" aria-hidden="true"></div>
-        <a href="#about" class="scroll-cue" aria-label="Scroll to about section">
-          <span>Scroll</span>
-          <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+    </div>
+  </section>
+
+  <section class="section tint" id="writing">
+    <div class="wrap">
+      <p class="eyebrow reveal">Writing</p>
+      <h2 class="h2 reveal">Explaining AI, <em>in plain words</em></h2>
+      <p class="sub reveal">Beginner-friendly guides on agents, LLM tooling, and APIs.</p>
+      <div class="posts">
+        <a class="post reveal" href="https://medium.com/@vaibhav22102/agno-a-simple-introduction-to-building-ai-agents-aca2d2b05dba" target="_blank" rel="noopener">
+          <span class="post-date">Sep 2025</span>
+          <span class="post-main"><span class="post-title">Agno: A Simple Introduction to Building AI Agents</span><span class="post-ex">If you’ve wanted to build an “AI agent” but got lost in a maze of new terms before writing a single line of code, this post is for you.</span></span>
+          <span class="post-go" aria-hidden="true">&nearr;</span>
         </a>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about" class="section">
-        <div class="container">
-          <div class="section-head reveal" data-sector="PROFILE">
-            <span class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-label">About</span></span>
-            <h2 class="display-lg">Turning <em class="ed-italic">research</em> into<br />software that ships</h2>
-            <p class="section-lede">
-              B.Tech Data Science &amp; AI graduate from IIIT Naya Raipur, most recently an AI Engineer at
-              Zonov.ai, building agentic AI, RAG, and LLM evaluation work into software.
-            </p>
-          </div>
-
-          <div class="about-grid">
-            <div class="glass-card feature-card reveal">
-              <span class="feature-num">Agentic</span>
-              <h3>Reasoning pipelines</h3>
-              <p>
-                Agentic workflows and RAG pipelines, with LLM reasoning evaluated through a seven-dimension evaluation
-                framework.
-              </p>
-            </div>
-            <div class="glass-card feature-card reveal" data-reveal-delay="1">
-              <span class="feature-num">Adversarial</span>
-              <h3>Robustness testing</h3>
-              <p>
-                Stress-testing agentic reasoning with synthetic cybersecurity incident datasets across five adversarial
-                scenarios.
-              </p>
-            </div>
-            <div class="glass-card feature-card reveal" data-reveal-delay="2">
-              <span class="feature-num">Detection</span>
-              <h3>Anomaly detection</h3>
-              <p>
-                Stress-tested anomaly detection on synthetic cybersecurity incident datasets with realistic log data.
-              </p>
-            </div>
-          </div>
-
-          <div class="glass-card stat-strip reveal">
-            <div class="stat">
-              <p class="stat-num">4</p>
-              <p class="stat-label">Roles held</p>
-            </div>
-            <div class="stat">
-              <p class="stat-num">8</p>
-              <p class="stat-label">Featured projects</p>
-            </div>
-            <div class="stat">
-              <p class="stat-num">30+</p>
-              <p class="stat-label">Tools &amp; frameworks</p>
-            </div>
-            <div class="stat">
-              <p class="stat-num">2026</p>
-              <p class="stat-label">Graduated</p>
-            </div>
-          </div>
-
-          <div class="term profile-term reveal" data-reveal-delay="2" aria-hidden="true">
-            <div class="term-title">USER PROFILE <span class="term-cursor"></span></div>
-            <div class="term-row"><span class="term-key">ROLE</span><span class="term-val">AI / ML ENGINEER</span></div>
-            <div class="term-row">
-              <span class="term-key">FOCUS</span
-              ><span class="term-val">GENAI &middot; LLM &middot; RAG &middot; MCP</span>
-            </div>
-            <div class="term-row"><span class="term-key">STATUS</span><span class="term-val ok">AVAILABLE</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SKILLS -->
-      <section id="skills" class="section">
-        <div class="container">
-          <div class="section-head section-head--center reveal" data-sector="MODULES">
-            <span class="eyebrow eyebrow--center"
-              ><span class="eyebrow-line"></span><span class="eyebrow-label">Toolkit</span></span
-            >
-            <h2 class="display-lg">The stack behind<br /><em class="ed-italic">production</em> AI</h2>
-            <p class="section-lede">30+ tools and skills across the ML lifecycle — from first notebook to deployed pipeline.</p>
-          </div>
-
-          <div class="stack-grid">
-            <div class="stack-card glass-card reveal">
-              <div class="stack-card-head">
-                <span class="stack-dot" style="--dot: var(--accent)"></span>
-                <h3>Languages</h3>
-                <span class="stack-count">/ 05</span>
-              </div>
-              <div class="stack-items">
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:python"></iconify-icon></span
-                  >Python</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:database"></iconify-icon></span
-                  >SQL</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:typescript"></iconify-icon></span
-                  >TypeScript</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:javascript"></iconify-icon></span
-                  >JavaScript</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:cplusplus"></iconify-icon></span
-                  >C++</span
-                >
-              </div>
-            </div>
-
-            <div class="stack-card glass-card reveal" data-reveal-delay="1">
-              <div class="stack-card-head">
-                <span class="stack-dot" style="--dot: var(--accent-strong)"></span>
-                <h3>AI &amp; LLM</h3>
-                <span class="stack-count">/ 09</span>
-              </div>
-              <div class="stack-items">
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:plug-zap"></iconify-icon></span
-                  >MCP</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:search"></iconify-icon></span
-                  >RAG</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:git-branch"></iconify-icon></span
-                  >LangGraph</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:bot"></iconify-icon></span
-                  >Agno</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:langchain"></iconify-icon></span
-                  >LangChain</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:clipboard-check"></iconify-icon></span
-                  >LLM Evaluation</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:shield-check"></iconify-icon></span
-                  >Guardrails</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:message-square-code"></iconify-icon></span
-                  >Prompt Engineering</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:huggingface"></iconify-icon></span
-                  >Hugging Face</span
-                >
-              </div>
-            </div>
-
-            <div class="stack-card glass-card reveal" data-reveal-delay="1">
-              <div class="stack-card-head">
-                <span class="stack-dot" style="--dot: var(--accent-deep)"></span>
-                <h3>Backend &amp; Infra</h3>
-                <span class="stack-count">/ 12</span>
-              </div>
-              <div class="stack-items">
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:fastapi"></iconify-icon></span
-                  >FastAPI</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:layers"></iconify-icon></span
-                  >SQLAlchemy</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:postgresql"></iconify-icon></span
-                  >PostgreSQL</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:database"></iconify-icon></span
-                  >pgvector</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:redis"></iconify-icon></span
-                  >Redis</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:apachekafka"></iconify-icon></span
-                  >Kafka</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:docker"></iconify-icon></span
-                  >Docker</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:githubactions"></iconify-icon></span
-                  >GitHub Actions</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:amazonaws"></iconify-icon></span
-                  >AWS</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:react"></iconify-icon></span
-                  >React</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:nextdotjs"></iconify-icon></span
-                  >Next.js</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:vercel"></iconify-icon></span
-                  >Vercel</span
-                >
-              </div>
-            </div>
-
-            <div class="stack-card glass-card reveal" data-reveal-delay="2">
-              <div class="stack-card-head">
-                <span class="stack-dot" style="--dot: #4fb0a8"></span>
-                <h3>ML &amp; Tools</h3>
-                <span class="stack-count">/ 07</span>
-              </div>
-              <div class="stack-items">
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:pytorch"></iconify-icon></span
-                  >PyTorch</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:scikitlearn"></iconify-icon></span
-                  >Scikit-learn</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:numpy"></iconify-icon></span
-                  >NumPy</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:pandas"></iconify-icon></span
-                  >Pandas</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:git"></iconify-icon></span
-                  >Git</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="lucide:flask-conical"></iconify-icon></span
-                  >pytest</span
-                >
-                <span class="stack-item"
-                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:playwright"></iconify-icon></span
-                  >Playwright</span
-                >
-              </div>
-            </div>
-
-            <div class="stack-orbit glass-card reveal" data-reveal-delay="2">
-              <div class="orbit-head">
-                <span class="orbit-kicker">// core_loop</span>
-                <span class="orbit-live"><span class="orbit-live-dot"></span>live</span>
-              </div>
-              <p class="orbit-title">Daily orbit</p>
-
-              <div class="orbit-stage" aria-hidden="true">
-                <div class="orbit-ring orbit-ring--outer"></div>
-                <div class="orbit-ring orbit-ring--inner"></div>
-                <div class="orbit-core">AI</div>
-
-                <div class="orbit-node" style="--angle: 0deg">
-                  <iconify-icon icon="simple-icons:python"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 45deg">
-                  <iconify-icon icon="simple-icons:pytorch"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 90deg">
-                  <iconify-icon icon="simple-icons:langchain"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 135deg">
-                  <iconify-icon icon="lucide:git-branch"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 180deg">
-                  <iconify-icon icon="simple-icons:docker"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 225deg">
-                  <iconify-icon icon="simple-icons:amazonaws"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 270deg">
-                  <iconify-icon icon="simple-icons:huggingface"></iconify-icon>
-                </div>
-                <div class="orbit-node" style="--angle: 315deg">
-                  <iconify-icon icon="simple-icons:fastapi"></iconify-icon>
-                </div>
-              </div>
-
-              <div class="orbit-foot">
-                <span>tools_in_motion = 08</span>
-                <span>updated daily</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="focus-strip reveal" data-reveal-delay="2">
-            <span class="focus-strip-label">Focus areas</span>
-            <div class="focus-tags">
-              <span class="focus-tag">Generative AI</span>
-              <span class="focus-tag">LLMs</span>
-              <span class="focus-tag">RAG</span>
-              <span class="focus-tag">LLM Evaluation</span>
-              <span class="focus-tag">Anomaly Detection</span>
-              <span class="focus-tag">Prompt Engineering</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience" class="section">
-        <div class="container">
-          <div class="section-head section-head--center reveal" data-sector="JOURNEY">
-            <span class="eyebrow eyebrow--center"
-              ><span class="eyebrow-line"></span><span class="eyebrow-label">Journey</span></span
-            >
-            <h2 class="display-lg">From load-tested<br />systems to <em class="ed-italic">agentic</em> AI</h2>
-            <p class="section-lede">Four roles, each closer to the model layer than the last.</p>
-          </div>
-
-          <div class="timeline">
-            <div class="timeline-spine" aria-hidden="true"></div>
-
-            <div class="timeline-item reveal">
-              <span class="timeline-node"><iconify-icon icon="lucide:rocket"></iconify-icon></span>
-              <div class="glass-card timeline-card">
-                <div class="timeline-card-head">
-                  <h3>AI Engineer</h3>
-                  <span class="timeline-date">Sept 2026 &ndash; Nov 2026</span>
-                </div>
-                <p class="timeline-org">Zonov.ai &middot; Jaipur, India</p>
-                <ul>
-                  <li>
-                    Built a multi-tenant examination and AI-tutoring platform on FastAPI, SQLAlchemy 2, and PostgreSQL (54 Alembic migrations, 30k+ lines of Python), backed by 2,300+ tests (incl. 263 Playwright E2E) in GitHub Actions CI.
-                  </li>
-                  <li>
-                    Built a provider-agnostic LLM layer (Gemini, OpenAI-compatible/Ollama) with input safety checks and curriculum grounding, and a 39-case golden set to benchmark Gemini, Llama 3.2, and Mistral 7B.
-                  </li>
-                  <li>
-                    Built a case and evidence management platform prototype for a public-sector use case on synthetic data (FastAPI, PostgreSQL/PostGIS, pgvector, Redis, React 19): 128 REST endpoints, 46 tables, 151 backend tests.
-                  </li>
-                  <li>
-                    Added LLM features with citation checks and human review of every AI output, plus audit logging, TOTP MFA, and role-based access control.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal">
-              <span class="timeline-node"><iconify-icon icon="lucide:brain-circuit"></iconify-icon></span>
-              <div class="glass-card timeline-card">
-                <div class="timeline-card-head">
-                  <h3>AI Engineer Intern</h3>
-                  <span class="timeline-date">Jan 2026 &ndash; July 2026</span>
-                </div>
-                <p class="timeline-org">Accure Inc. &middot; Bangalore, India</p>
-                <ul>
-                  <li>
-                    Designed agentic workflows and RAG pipelines for enterprise search on an enterprise GenAI platform (AccureIQx), and evaluated LLM reasoning with a seven-dimension evaluation framework and six-criterion rubric.
-                  </li>
-                  <li>
-                    Engineered synthetic cybersecurity incident datasets with realistic log data to stress-test the platform&rsquo;s agentic reasoning and anomaly detection across five adversarial scenarios.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal">
-              <span class="timeline-node"><iconify-icon icon="lucide:heart-pulse"></iconify-icon></span>
-              <div class="glass-card timeline-card">
-                <div class="timeline-card-head">
-                  <h3>Software Developer Intern</h3>
-                  <span class="timeline-date">May 2025 &ndash; July 2025</span>
-                </div>
-                <p class="timeline-org">Taskar &mdash; India&rsquo;s 1st Healthcare Mall &middot; Remote, India</p>
-                <ul>
-                  <li>
-                    Reduced manual reporting workflows by 40% by building microservice-based RESTful API integrations to retrieve and analyze live healthcare and inventory data for business stakeholders.
-                  </li>
-                  <li>
-                    Improved analytics dashboard load times by 30%, per page-render benchmarks, by optimizing UI rendering and asynchronous data fetching with React Hooks.
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item reveal">
-              <span class="timeline-node"><iconify-icon icon="lucide:server"></iconify-icon></span>
-              <div class="glass-card timeline-card">
-                <div class="timeline-card-head">
-                  <h3>Software Engineering Intern</h3>
-                  <span class="timeline-date">May 2024 &ndash; July 2024</span>
-                </div>
-                <p class="timeline-org">Research Designs and Standards Organisation (R.D.S.O) &middot; Lucknow, India</p>
-                <ul>
-                  <li>
-                    Built a service-oriented attendance tracking system (HTML, CSS, JavaScript, PHP, MySQL), load-tested to 500+ concurrent users.
-                  </li>
-                  <li>
-                    Cut login times by 60% for 1,000+ daily users, based on authentication response benchmarks, by designing an optimized authentication workflow.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROJECTS -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-head section-head--center reveal" data-sector="MISSIONS">
-            <span class="eyebrow eyebrow--center"
-              ><span class="eyebrow-line"></span><span class="eyebrow-label">Selected Work</span></span
-            >
-            <h2 class="display-lg">Research, <em class="ed-italic">shipped</em><br />as software</h2>
-            <p class="section-lede">Agentic pipelines, vision systems, and security research.</p>
-          </div>
-
-          <div class="project-grid">
-            <article class="glass-card project-card reveal tilt-card" data-category="agentic">
-              <div class="project-card-top">
-                <span class="project-tag">LLM Cost Auditor</span>
-              </div>
-              <h3>TokenLens &mdash; LLM Agent Cost &amp; Waste Auditor</h3>
-              <p>
-                OpenAI-compatible proxy + dashboard: logs every agent call, breaks prompt tokens into tool schemas, history and tool output to show waste, stops looping agents before the call reaches the provider, and enforces budgets with human approval above a spend limit. Measured, not assumed: a semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold (at 0.95 with bge-small, 44% of cached answers would be wrong), so caching is opt-in only. Deployed live on Vercel and verified with real Groq calls; 19 end-to-end tests on the production build plus a stream stress test (~900 random chunk splits).
-              </p>
-              <div class="chip-row">
-                <span class="chip">Next.js</span>
-                <span class="chip">TypeScript</span>
-                <span class="chip">PostgreSQL (Neon)</span>
-                <span class="chip">pgvector</span>
-                <span class="chip">Vercel</span>
-                <span class="chip">Python</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/tokenlens"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal tilt-card" data-category="agentic">
-              <div class="project-card-top">
-                <span class="project-tag">Agentic Auditor</span>
-              </div>
-              <h3>CFR Compliance Checker: MCP Server and Agentic Auditor</h3>
-              <p>
-                Built an MCP server over the eCFR and an agentic pipeline (retrieval &rarr; deterministic rules &rarr; LLM reasoning &rarr; verification &rarr; human review) where only retrieval attaches evidence provenance, blocking invented citations. Added a human-in-the-loop review lifecycle with optimistic concurrency and an immutable audit trail, plus a PostgreSQL backend with versioned migrations, validated by 268 offline tests.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span>
-                <span class="chip">FastMCP</span>
-                <span class="chip">Agno</span>
-                <span class="chip">FastAPI</span>
-                <span class="chip">PostgreSQL</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/cfr-compliance-mcp"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal tilt-card" data-category="agentic">
-              <div class="project-card-top">
-                <span class="project-tag">Multi-Agent Incident Response</span>
-              </div>
-              <h3>Distributed Agentic Incident &amp; Security Response Engine</h3>
-              <p>
-                Kafka-based incident response combining a z-score detector with an LOF-based ML anomaly gate, a
-                two-phase Investigator Agent over sandboxed MCP diagnostics, ChromaDB historical retrieval, and
-                Slack/FastAPI human-approved remediation.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span><span class="chip">Agno</span> <span class="chip">MCP / FastMCP</span
-                ><span class="chip">Pydantic v2</span> <span class="chip">Kafka</span><span class="chip">ChromaDB</span>
-                <span class="chip">FastAPI</span><span class="chip">React</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/incident-response-engine"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal" data-category="agentic">
-              <div class="project-card-top">
-                <span class="project-tag">GenAI Career Copilot</span>
-              </div>
-              <h3>Smart ATS: Agentic GenAI Career Copilot</h3>
-              <p>
-                Built a deterministic Hybrid ATS (semantic + keyword + skill-graph) as the source of truth, with a 9-node LangGraph copilot and 11-tool MCP server that only suggest skills grounded in the resume. Validated on a 30-pair hand-labeled evaluation suite (Spearman 0.839 vs. human rank, Recommendation Recall@3 0.913), backed by 240 tests, JWT auth, rate limiting, Prometheus metrics, and Kafka-based async ingestion.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span>
-                <span class="chip">FastAPI</span>
-                <span class="chip">LangGraph</span>
-                <span class="chip">MCP</span>
-                <span class="chip">PostgreSQL</span>
-                <span class="chip">ChromaDB</span>
-                <span class="chip">Kafka</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/smart-ats-resume-matcher"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal tilt-card" data-category="nlp" data-reveal-delay="1">
-              <div class="project-card-top">
-                <span class="project-tag">Churn Prediction &amp; XAI</span>
-              </div>
-              <h3>Evidence-Grounded Telco Churn Prediction System</h3>
-              <p>
-                Evidence-grounded telco churn prediction using leakage-safe XGBoost, SHAP explanations, and a
-                constrained LLM layer. Every LLM claim is deterministically verified against authoritative SHAP evidence
-                (PASS/FLAG). The LLM is never the source of truth.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span><span class="chip">XGBoost</span> <span class="chip">SHAP</span
-                ><span class="chip">FastAPI</span> <span class="chip">OpenAI</span><span class="chip">Gradio</span>
-                <span class="chip">MLflow</span><span class="chip">Docker</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/telco-churn-analysis"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal tilt-card" data-category="agentic" data-reveal-delay="1">
-              <div class="project-card-top">
-                <span class="project-tag">Issue &rarr; Verified PR Pipeline</span>
-              </div>
-              <h3>Multi-Agent Orchestration System</h3>
-              <p>
-                LangGraph pipeline (Researcher, Planner, Coder, TestWriter, Verifier, PRWriter) that takes a GitHub
-                Issue and attempts to produce a verified Pull Request, with Docker-sandboxed verification and a mandatory human approval
-                gate before any PR is opened.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span><span class="chip">LangGraph</span> <span class="chip">Docker</span
-                ><span class="chip">Pydantic</span> <span class="chip">GitHub API</span
-                ><span class="chip">Slack API</span>
-              </div>
-              <a
-                href="https://github.com/vvXranjan/multi-agent-orchestrator"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article class="glass-card project-card reveal tilt-card" data-category="vision" data-reveal-delay="1">
-              <div class="project-card-top">
-                <span class="project-tag">Agentic Vision System</span>
-              </div>
-              <h3>Welding Anomaly Detection</h3>
-              <p>
-                Agentic industrial visual-inspection prototype built around sealed PatchCore anomaly detection. Uses
-                deterministic anomaly routing, selective LLM reasoning, provenance-gated RAG over welding references,
-                and MCP tools to produce grounded inspection reports with explainable heatmaps.
-              </p>
-              <div class="chip-row">
-                <span class="chip">PyTorch</span>
-                <span class="chip">PatchCore</span>
-                <span class="chip">RAG</span>
-                <span class="chip">MCP</span>
-                <span class="chip">ChromaDB</span>
-                <span class="chip">Docker</span>
-              </div>
-
-              <a
-                href="https://github.com/vvXranjan/welding-anomaly-detection-poc"
-                target="_blank"
-                rel="noopener"
-                class="project-link"
-              >
-                View on GitHub
-                <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-            <article
-              class="glass-card project-card reveal tilt-card"
-              data-category="security"
-              data-reveal-delay="1"
-            >
-              <div class="project-card-top">
-                <span class="project-tag">Adaptive Security Evaluation</span>
-              </div>
-              <h3>AMDE — Adaptive MCP Defense Evaluation</h3>
-              <p>
-                Research framework for evaluating MCP/AI-agent security gateways, using bounded adaptive search to probe for bypasses and comparing it against static and budget-matched random baselines
-                across real and replayed gateway targets.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Python</span>
-                <span class="chip">MCP</span>
-                <span class="chip">AI Security</span>
-                <span class="chip">Docker</span>
-                <span class="chip">Quality-Diversity</span>
-                <span class="chip">Adversarial Testing</span>
-              </div>
-
-              <a href="https://github.com/vvXranjan/amde" target="_blank" rel="noopener" class="project-link">
-                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-              </a>
-            </article>
-
-          </div>
-
-          <div class="glass-card timeline-card publications reveal">
-            <span class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-label">Publications</span></span>
-            <div class="timeline-card-head">
-              <h3>An Enhanced Object-Oriented Programming-Based Web Page Linker</h3>
-              <span class="timeline-date">Mar 2024</span>
-            </div>
-            <p class="timeline-org">J. Vijaya, A. Kulkarni, <strong>V. V. Ranjan</strong>, V. Bajaj &mdash; IEEE IATMSI 2024, Gwalior, India</p>
-            <a
-              href="https://doi.org/10.1109/IATMSI60426.2024.10503405"
-              target="_blank"
-              rel="noopener"
-              class="project-link"
-            >
-              View on IEEE Xplore <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="section">
-        <div class="container">
-          <div class="glass-card contact-panel reveal">
-            <div class="bg-grid contact-grid-fx" aria-hidden="true"></div>
-            <span class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-label">Contact</span></span>
-            <h2 class="display-lg">Let&rsquo;s build something<br /><em class="ed-italic">reliable</em></h2>
-            <p class="section-lede">
-              Open to AI Engineering roles and interesting problems in agentic systems, RAG, or applied ML &mdash; reach
-              out.
-            </p>
-
-            <div class="contact-row">
-              <a href="mailto:vaivikran@gmail.com" class="btn-pill btn-pill--solid btn-pill--lg btn-magnetic">
-                Start a conversation
-                <span class="btn-pill-icon"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </a>
-              <div class="contact-cards">
-                <a href="mailto:vaivikran@gmail.com" class="contact-card">
-                  <span class="contact-card-icon"><iconify-icon icon="lucide:mail"></iconify-icon></span>
-                  <span
-                    ><span class="contact-card-label">Email</span
-                    ><span class="contact-card-value">vaivikran@gmail.com</span></span
-                  >
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/vaibhavvranjan"
-                  target="_blank"
-                  rel="noopener"
-                  class="contact-card"
-                >
-                  <span class="contact-card-icon"><iconify-icon icon="simple-icons:linkedin"></iconify-icon></span>
-                  <span
-                    ><span class="contact-card-label">LinkedIn</span
-                    ><span class="contact-card-value">in/vaibhavvranjan</span></span
-                  >
-                </a>
-                <a href="https://github.com/vvXranjan" target="_blank" rel="noopener" class="contact-card">
-                  <span class="contact-card-icon"><iconify-icon icon="simple-icons:github"></iconify-icon></span>
-                  <span
-                    ><span class="contact-card-label">GitHub</span
-                    ><span class="contact-card-value">vvXranjan</span></span
-                  >
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container footer-grid">
-        <div>
-          <a href="#home" class="brand">VVR<span class="dot">.</span></a>
-          <p class="footer-tagline">AI Engineer building agentic pipelines, RAG systems, and production ML tools.</p>
-        </div>
-        <nav class="footer-nav">
-          <a href="#about" data-nav>About</a>
-          <a href="#skills" data-nav>Skills</a>
-          <a href="#experience" data-nav>Journey</a>
-          <a href="#projects" data-nav>Work</a>
-          <a href="#contact" data-nav>Contact</a>
-        </nav>
-        <div class="footer-socials">
-          <a href="https://www.linkedin.com/in/vaibhavvranjan" target="_blank" rel="noopener" aria-label="LinkedIn"
-            ><iconify-icon icon="simple-icons:linkedin"></iconify-icon
-          ></a>
-          <a href="https://github.com/vvXranjan" target="_blank" rel="noopener" aria-label="GitHub"
-            ><iconify-icon icon="simple-icons:github"></iconify-icon
-          ></a>
-          <a href="mailto:vaivikran@gmail.com" aria-label="Email"><iconify-icon icon="lucide:mail"></iconify-icon></a>
-        </div>
+        <a class="post reveal" href="https://medium.com/@vaibhav22102/beyond-the-prompt-understanding-the-6-layers-of-the-generative-ai-symphony-74e0be7aa445" target="_blank" rel="noopener">
+          <span class="post-date">Apr 2025</span>
+          <span class="post-main"><span class="post-title">Beyond the Prompt: Understanding the 6 Layers of the Generative AI Symphony</span><span class="post-ex">Artificial Intelligence today is often perceived as magic. Ask a question, and a coherent answer appears in seconds. But beneath that…</span></span>
+          <span class="post-go" aria-hidden="true">&nearr;</span>
+        </a>
+        <a class="post reveal" href="https://medium.com/@vaibhav22102/langchain-explained-a-beginner-friendly-guide-0bee28257364" target="_blank" rel="noopener">
+          <span class="post-date">Sep 2025</span>
+          <span class="post-main"><span class="post-title">LangChain Explained: A Beginner-Friendly Guide</span><span class="post-ex">LLMs like GPT-4 or Claude are powerful, but using them directly has its limits. You type a prompt, get a response, and that’s the end…</span></span>
+          <span class="post-go" aria-hidden="true">&nearr;</span>
+        </a>
+        <a class="post reveal" href="https://medium.com/@vaibhav22102/fastapi-made-simple-a-beginner-to-advanced-guide-1c05eb048d0d" target="_blank" rel="noopener">
+          <span class="post-date">Sep 2025</span>
+          <span class="post-main"><span class="post-title">FastAPI Made Simple: A Beginner-to-Advanced Guide</span><span class="post-ex">From zero to deployment: building APIs with FastAPI.</span></span>
+          <span class="post-go" aria-hidden="true">&nearr;</span>
+        </a>
       </div>
-      <div class="container footer-bottom">
-        <p>&copy; 2026 Vaibhav Ranjan. All rights reserved.</p>
-        <p class="footer-credit">Built with code, not templates.</p>
+      <p class="reveal more"><a class="link-arrow" href="https://medium.com/@vaibhav22102" target="_blank" rel="noopener">All articles on Medium <span aria-hidden="true">&nearr;</span></a></p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="h2 big reveal">Let&rsquo;s build something <em>reliable</em></h2>
+      <p class="sub reveal">Open to AI Engineering roles and interesting problems in agentic systems, RAG, or applied ML.</p>
+      <a class="mail reveal" href="mailto:vaivikran@gmail.com">vaivikran@gmail.com</a>
+      <p class="phone reveal"><a href="tel:+917080802844">+91 7080802844</a></p>
+      <div class="socials reveal">
+        <a class="pill pill-ghost magnetic" href="https://www.linkedin.com/in/vaibhavvranjan" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill pill-ghost magnetic" href="https://github.com/vvXranjan" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill pill-ghost magnetic" href="https://medium.com/@vaibhav22102" target="_blank" rel="noopener">Medium</a>
       </div>
-    </footer>
+    </div>
+  </section>
+</main>
 
-    <button id="backToTop" aria-label="Back to top"><iconify-icon icon="lucide:arrow-up"></iconify-icon></button>
-
-    <audio id="bgMusic" loop preload="none"></audio>
-
-    <script src="js/script.js"></script>
-  </body>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 Vaibhav Vikas Ranjan</span><a href="#top">Back to top &uarr;</a></div></footer>
+<script src="js/portfolio.js"></script>
+</body>
 </html>
