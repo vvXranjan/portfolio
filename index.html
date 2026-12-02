@@ -342,7 +342,7 @@
               <p class="stat-label">Roles held</p>
             </div>
             <div class="stat">
-              <p class="stat-num">7</p>
+              <p class="stat-num">8</p>
               <p class="stat-label">Featured projects</p>
             </div>
             <div class="stat">
@@ -459,7 +459,7 @@
               <div class="stack-card-head">
                 <span class="stack-dot" style="--dot: var(--accent-deep)"></span>
                 <h3>Backend &amp; Infra</h3>
-                <span class="stack-count">/ 10</span>
+                <span class="stack-count">/ 12</span>
               </div>
               <div class="stack-items">
                 <span class="stack-item"
@@ -501,6 +501,14 @@
                 <span class="stack-item"
                   ><span class="stack-item-icon"><iconify-icon icon="simple-icons:react"></iconify-icon></span
                   >React</span
+                >
+                <span class="stack-item"
+                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:nextdotjs"></iconify-icon></span
+                  >Next.js</span
+                >
+                <span class="stack-item"
+                  ><span class="stack-item-icon"><iconify-icon icon="simple-icons:vercel"></iconify-icon></span
+                  >Vercel</span
                 >
               </div>
             </div>
@@ -713,6 +721,32 @@
           </div>
 
           <div class="project-grid">
+            <article class="glass-card project-card reveal tilt-card" data-category="agentic">
+              <div class="project-card-top">
+                <span class="project-tag">LLM Cost Auditor</span>
+              </div>
+              <h3>TokenLens &mdash; LLM Agent Cost &amp; Waste Auditor</h3>
+              <p>
+                OpenAI-compatible proxy + dashboard: logs every agent call, breaks prompt tokens into tool schemas, history and tool output to show waste, stops looping agents before the call reaches the provider, and enforces budgets with human approval above a spend limit. Measured, not assumed: a semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold (at 0.95 with bge-small, 44% of cached answers would be wrong), so caching is opt-in only. Deployed live on Vercel and verified with real Groq calls; 19 end-to-end tests on the production build plus a stream stress test (~900 random chunk splits).
+              </p>
+              <div class="chip-row">
+                <span class="chip">Next.js</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">PostgreSQL (Neon)</span>
+                <span class="chip">pgvector</span>
+                <span class="chip">Vercel</span>
+                <span class="chip">Python</span>
+              </div>
+              <a
+                href="https://github.com/vvXranjan/tokenlens"
+                target="_blank"
+                rel="noopener"
+                class="project-link"
+              >
+                View on GitHub <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+              </a>
+            </article>
+
             <article class="glass-card project-card reveal tilt-card" data-category="agentic">
               <div class="project-card-top">
                 <span class="project-tag">Agentic Auditor</span>
