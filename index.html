@@ -726,9 +726,18 @@
                 <span class="project-tag">LLM Cost Auditor</span>
               </div>
               <h3>TokenLens &mdash; LLM Agent Cost &amp; Waste Auditor</h3>
-              <p>
-                OpenAI-compatible proxy + dashboard: logs every agent call, breaks prompt tokens into tool schemas, history and tool output to show waste, stops looping agents before the call reaches the provider, and enforces budgets with human approval above a spend limit. Measured, not assumed: a semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold (at 0.95 with bge-small, 44% of cached answers would be wrong), so caching is opt-in only. Deployed live on Vercel and verified with real Groq calls; 19 end-to-end tests on the production build plus a stream stress test (~900 random chunk splits).
-              </p>
+              <p class="project-summary">OpenAI-compatible proxy and dashboard that shows where LLM agents waste tokens and money.</p>
+              <ul class="project-points">
+                <li>Logs every agent call and splits prompt tokens into tool schemas, history and tool output to expose waste.</li>
+                <li>Stops looping agents before the call reaches the provider; enforces budgets with human approval above a spend limit.</li>
+                <li>Semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold, so caching is opt-in only.</li>
+                <li>Deployed live on Vercel and verified with real Groq calls.</li>
+              </ul>
+              <div class="project-stats">
+                <div class="project-stat"><span class="project-stat-num">44%</span><span class="project-stat-label">cached answers wrong at 0.95 (bge-small)</span></div>
+                <div class="project-stat"><span class="project-stat-num">19</span><span class="project-stat-label">end-to-end tests on the production build</span></div>
+                <div class="project-stat"><span class="project-stat-num">~900</span><span class="project-stat-label">random chunk splits in stream stress test</span></div>
+              </div>
               <div class="chip-row">
                 <span class="chip">Next.js</span>
                 <span class="chip">TypeScript</span>
@@ -752,9 +761,15 @@
                 <span class="project-tag">Agentic Auditor</span>
               </div>
               <h3>CFR Compliance Checker: MCP Server and Agentic Auditor</h3>
-              <p>
-                Built an MCP server over the eCFR and an agentic pipeline (retrieval &rarr; deterministic rules &rarr; LLM reasoning &rarr; verification &rarr; human review) where only retrieval attaches evidence provenance, blocking invented citations. Added a human-in-the-loop review lifecycle with optimistic concurrency and an immutable audit trail, plus a PostgreSQL backend with versioned migrations, validated by 268 offline tests.
-              </p>
+              <p class="project-summary">MCP server over the eCFR and an agentic pipeline that blocks invented citations.</p>
+              <ul class="project-points">
+                <li>Pipeline: retrieval &rarr; deterministic rules &rarr; LLM reasoning &rarr; verification &rarr; human review. Only retrieval attaches evidence provenance.</li>
+                <li>Human-in-the-loop review lifecycle with optimistic concurrency and an immutable audit trail.</li>
+                <li>PostgreSQL backend with versioned migrations.</li>
+              </ul>
+              <div class="project-stats">
+                <div class="project-stat"><span class="project-stat-num">268</span><span class="project-stat-label">offline tests</span></div>
+              </div>
               <div class="chip-row">
                 <span class="chip">Python</span>
                 <span class="chip">FastMCP</span>
@@ -777,11 +792,12 @@
                 <span class="project-tag">Multi-Agent Incident Response</span>
               </div>
               <h3>Distributed Agentic Incident &amp; Security Response Engine</h3>
-              <p>
-                Kafka-based incident response combining a z-score detector with an LOF-based ML anomaly gate, a
-                two-phase Investigator Agent over sandboxed MCP diagnostics, ChromaDB historical retrieval, and
-                Slack/FastAPI human-approved remediation.
-              </p>
+              <p class="project-summary">Kafka-based incident response with human-approved remediation.</p>
+              <ul class="project-points">
+                <li>Z-score detector combined with an LOF-based ML anomaly gate.</li>
+                <li>Two-phase Investigator Agent over sandboxed MCP diagnostics, with ChromaDB historical retrieval.</li>
+                <li>Slack/FastAPI human-approved remediation.</li>
+              </ul>
               <div class="chip-row">
                 <span class="chip">Python</span><span class="chip">Agno</span> <span class="chip">MCP / FastMCP</span
                 ><span class="chip">Pydantic v2</span> <span class="chip">Kafka</span><span class="chip">ChromaDB</span>
@@ -802,9 +818,17 @@
                 <span class="project-tag">GenAI Career Copilot</span>
               </div>
               <h3>Smart ATS: Agentic GenAI Career Copilot</h3>
-              <p>
-                Built a deterministic Hybrid ATS (semantic + keyword + skill-graph) as the source of truth, with a 9-node LangGraph copilot and 11-tool MCP server that only suggest skills grounded in the resume. Validated on a 30-pair hand-labeled evaluation suite (Spearman 0.839 vs. human rank, Recommendation Recall@3 0.913), backed by 240 tests, JWT auth, rate limiting, Prometheus metrics, and Kafka-based async ingestion.
-              </p>
+              <p class="project-summary">Deterministic hybrid ATS as the source of truth, with a resume-grounded LangGraph copilot.</p>
+              <ul class="project-points">
+                <li>Hybrid ATS scoring: semantic + keyword + skill-graph.</li>
+                <li>9-node LangGraph copilot and 11-tool MCP server that only suggest skills grounded in the resume.</li>
+                <li>JWT auth, rate limiting, Prometheus metrics and Kafka-based async ingestion.</li>
+              </ul>
+              <div class="project-stats">
+                <div class="project-stat"><span class="project-stat-num">0.839</span><span class="project-stat-label">Spearman vs. human rank (30 labeled pairs)</span></div>
+                <div class="project-stat"><span class="project-stat-num">0.913</span><span class="project-stat-label">Recommendation Recall@3</span></div>
+                <div class="project-stat"><span class="project-stat-num">240</span><span class="project-stat-label">tests</span></div>
+              </div>
               <div class="chip-row">
                 <span class="chip">Python</span>
                 <span class="chip">FastAPI</span>
@@ -829,11 +853,11 @@
                 <span class="project-tag">Churn Prediction &amp; XAI</span>
               </div>
               <h3>Evidence-Grounded Telco Churn Prediction System</h3>
-              <p>
-                Evidence-grounded telco churn prediction using leakage-safe XGBoost, SHAP explanations, and a
-                constrained LLM layer. Every LLM claim is deterministically verified against authoritative SHAP evidence
-                (PASS/FLAG). The LLM is never the source of truth.
-              </p>
+              <p class="project-summary">Churn prediction where the LLM is never the source of truth.</p>
+              <ul class="project-points">
+                <li>Leakage-safe XGBoost with SHAP explanations.</li>
+                <li>Constrained LLM layer; every LLM claim is deterministically verified against SHAP evidence (PASS/FLAG).</li>
+              </ul>
               <div class="chip-row">
                 <span class="chip">Python</span><span class="chip">XGBoost</span> <span class="chip">SHAP</span
                 ><span class="chip">FastAPI</span> <span class="chip">OpenAI</span><span class="chip">Gradio</span>
@@ -854,11 +878,12 @@
                 <span class="project-tag">Issue &rarr; Verified PR Pipeline</span>
               </div>
               <h3>Multi-Agent Orchestration System</h3>
-              <p>
-                LangGraph pipeline (Researcher, Planner, Coder, TestWriter, Verifier, PRWriter) that takes a GitHub
-                Issue and attempts to produce a verified Pull Request, with Docker-sandboxed verification and a mandatory human approval
-                gate before any PR is opened.
-              </p>
+              <p class="project-summary">LangGraph pipeline that takes a GitHub Issue and attempts to produce a verified Pull Request.</p>
+              <ul class="project-points">
+                <li>Researcher, Planner, Coder, TestWriter, Verifier and PRWriter agents.</li>
+                <li>Docker-sandboxed verification.</li>
+                <li>Mandatory human approval gate before any PR is opened.</li>
+              </ul>
               <div class="chip-row">
                 <span class="chip">Python</span><span class="chip">LangGraph</span> <span class="chip">Docker</span
                 ><span class="chip">Pydantic</span> <span class="chip">GitHub API</span
@@ -879,11 +904,12 @@
                 <span class="project-tag">Agentic Vision System</span>
               </div>
               <h3>Welding Anomaly Detection</h3>
-              <p>
-                Agentic industrial visual-inspection prototype built around sealed PatchCore anomaly detection. Uses
-                deterministic anomaly routing, selective LLM reasoning, provenance-gated RAG over welding references,
-                and MCP tools to produce grounded inspection reports with explainable heatmaps.
-              </p>
+              <p class="project-summary">Agentic industrial visual-inspection prototype built around sealed PatchCore anomaly detection.</p>
+              <ul class="project-points">
+                <li>Deterministic anomaly routing with selective LLM reasoning.</li>
+                <li>Provenance-gated RAG over welding references, plus MCP tools.</li>
+                <li>Produces grounded inspection reports with explainable heatmaps.</li>
+              </ul>
               <div class="chip-row">
                 <span class="chip">PyTorch</span>
                 <span class="chip">PatchCore</span>
@@ -913,10 +939,11 @@
                 <span class="project-tag">Adaptive Security Evaluation</span>
               </div>
               <h3>AMDE — Adaptive MCP Defense Evaluation</h3>
-              <p>
-                Research framework for evaluating MCP/AI-agent security gateways, using bounded adaptive search to probe for bypasses and comparing it against static and budget-matched random baselines
-                across real and replayed gateway targets.
-              </p>
+              <p class="project-summary">Research framework for evaluating MCP/AI-agent security gateways.</p>
+              <ul class="project-points">
+                <li>Bounded adaptive search probes for bypasses.</li>
+                <li>Compared against static and budget-matched random baselines across real and replayed gateway targets.</li>
+              </ul>
               <div class="chip-row">
                 <span class="chip">Python</span>
                 <span class="chip">MCP</span>
