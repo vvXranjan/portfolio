@@ -112,8 +112,8 @@
             <span class="work-plus" aria-hidden="true"></span>
           </button>
           <div class="work-body" id="w0"><div>
-            <p>OpenAI-compatible proxy and dashboard that logs every agent call, breaks prompt tokens into tool schemas, history and tool output to show waste, stops looping agents before the call reaches the provider, and enforces budgets with human approval above a spend limit. Measured, not assumed: a semantic-cache experiment on 100 hand-labeled question pairs found no safe similarity threshold (at 0.95 with bge-small, 44% of cached answers would be wrong), so caching is opt-in only. Deployed live on Vercel and verified with real Groq calls; 19 end-to-end tests on the production build plus a stream stress test (~900 random chunk splits).</p>
-            <div class="chips"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL (Neon)</span><span>pgvector</span><span>Vercel</span><span>Python</span></div>
+            <p>OpenAI-compatible proxy and dashboard that traces every LLM call an agent makes, splits each call’s tokens by source, flags loops, and enforces budgets, step limits and human approval; 300+ automated tests including end-to-end tests on the production build. Benchmarked a real open-source agent (smolagents, 48 graded runs on Groq): ~95% of input tokens were resent system prompt and tool definitions, ~80% of output was reasoning, and 27% of runs failed at the provider. Measured its own loop guard against the agent: no run looped and blocking cut off runs that would have succeeded, so a double-counting bug it exposed was fixed and blocking made opt-in.</p>
+            <div class="chips"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>pgvector</span><span>Vercel</span><span>Python</span></div>
             <a class="link-arrow" href="https://github.com/vvXranjan/tokenlens" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
           </div></div>
         </article>
@@ -276,7 +276,7 @@
       <div class="skill-grid">
           <div class="skill-group reveal"><h3>Languages</h3><div class="chips"><span>Python</span><span>SQL</span><span>TypeScript</span><span>JavaScript</span><span>C++</span></div></div>
           <div class="skill-group reveal"><h3>AI &amp; LLM</h3><div class="chips"><span>MCP</span><span>RAG</span><span>LangGraph</span><span>Agno</span><span>LangChain</span><span>LLM Evaluation</span><span>Guardrails</span><span>Prompt Engineering</span><span>Hugging Face</span></div></div>
-          <div class="skill-group reveal"><h3>Backend &amp; Infra</h3><div class="chips"><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>AWS</span><span>React</span><span>Next.js</span><span>Vercel</span></div></div>
+          <div class="skill-group reveal"><h3>Backend &amp; Infra</h3><div class="chips"><span>FastAPI</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>pgvector</span><span>Redis</span><span>Kafka</span><span>Docker</span><span>GitHub Actions</span><span>Next.js</span><span>Vercel</span></div></div>
           <div class="skill-group reveal"><h3>ML &amp; Tools</h3><div class="chips"><span>PyTorch</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Git</span><span>pytest</span><span>Playwright</span></div></div>
         </div>
     </div>
