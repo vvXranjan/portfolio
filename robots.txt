@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-me-d3a0.vercel.app/sitemap.xml
