@@ -36,7 +36,9 @@ em,.it{font-family:var(--display);font-style:italic;font-weight:400}
 /* header */
 .site-head{position:fixed;inset:0 0 auto;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;
   padding:16px max(28px,env(safe-area-inset-right,0px)) 16px max(28px,env(safe-area-inset-left,0px));transition:background .3s,box-shadow .3s,padding .3s}
-.site-head.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding-block:10px}
+.site-head::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);transition:opacity .3s}
+.site-head.scrolled::before{opacity:1}
+.site-head.scrolled{padding-block:10px}
 .brand{font:500 20px/1.1 var(--display);display:flex;flex-direction:column}
 .brand small{font:500 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 #nav{display:flex;gap:30px;font-size:15px}
@@ -79,7 +81,7 @@ em,.it{font-family:var(--display);font-style:italic;font-weight:400}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
 .live{width:8px;height:8px;border-radius:50%;background:#5fb36a;box-shadow:0 0 0 0 rgba(95,179,106,.6);animation:ping 2s infinite}
 @keyframes ping{to{box-shadow:0 0 0 12px rgba(95,179,106,0)}}
-.display{font:400 clamp(46px,9vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:11ch;max-width:16ch}
+.display{font:400 clamp(46px,9vw,118px)/.98 var(--display);letter-spacing:-.025em;max-width:16ch}
 .line{display:block;overflow:hidden;padding-bottom:.08em}
 .w{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
 @keyframes up{to{transform:none}}
@@ -229,9 +231,6 @@ html.js .reveal.in{opacity:1;transform:none}
 .edu-grid .eyebrow{margin-bottom:14px}
 .edu-grid h3{margin-bottom:8px}
 @media (max-width:900px){.edu-grid{grid-template-columns:1fr}}
-.phone{margin:-12px 0 32px;font-size:20px}
-.phone a{color:var(--muted);border-bottom:1px solid var(--line);transition:color .2s}
-.phone a:hover{color:var(--ink)}
 
 @media (max-width:900px){
   .sun{width:84px;right:7%;top:96px}
