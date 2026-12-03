@@ -128,14 +128,14 @@
           <button class="work-head" aria-expanded="false" aria-controls="w1">
             <span class="work-num">02</span>
             <span class="work-title">CFR Compliance Checker</span>
-            <span class="work-tag">Agentic Contract Auditor</span>
+            <span class="work-tag">LLM Verification &amp; Eval</span>
             <span class="work-year">2026</span>
             <span class="work-plus" aria-hidden="true"></span>
           </button>
           <div class="work-body" id="w1"><div>
-            <p>MCP server over the eCFR plus an agentic pipeline (retrieval, deterministic rules, LLM reasoning, verification, human review) where only retrieval attaches evidence provenance, blocking invented citations. Human-in-the-loop review with optimistic concurrency and an immutable audit trail, on a PostgreSQL backend with versioned migrations, validated by 268 offline tests.</p>
-            <div class="chips"><span>Python</span><span>FastMCP</span><span>Agno</span><span>Ollama</span><span>Pydantic</span></div>
-            <a class="link-arrow" href="https://github.com/vvXranjan/cfr-compliance-mcp" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
+            <p>MCP server over the eCFR (8 tools) and a pipeline that checks every LLM quote word for word against the regulation, sending misquotes to human review. Evaluated on 35 hand-labeled contract clauses: a plain LLM was 86% accurate, yet none of its 41 regulation quotes matched the text word for word; with retrieval, all did. 460 tests in CI (property-based, fuzzing, MCP end-to-end, PostgreSQL) exposed and fixed 16 bugs, two of them in the verifier itself.</p>
+            <div class="chips"><span>Python</span><span>FastMCP</span><span>FastAPI</span><span>PostgreSQL</span><span>Pydantic</span><span>GitHub Actions</span></div>
+            <a class="link-arrow" href="https://vvxranjan.github.io/cfr-compliance-mcp-v2/" target="_blank" rel="noopener">Explore the results <span aria-hidden="true">&nearr;</span></a> &nbsp; <a class="link-arrow" href="https://github.com/vvXranjan/cfr-compliance-mcp-v2" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">&nearr;</span></a>
           </div></div>
         </article>
         <article class="work-item reveal">
